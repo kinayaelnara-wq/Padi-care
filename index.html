@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <title>PADI CARE - Rice Leaf Disease Detection</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 50%, #e2e8f0 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; padding: 0; }
+    .phone-frame { width: 100%; max-width: 412px; height: 100vh; max-height: 860px; background: #f8fafc; position: relative; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 50px -12px rgba(20, 83, 45, 0.25); }
+    @media (min-width: 480px) { .phone-frame { height: 92vh; border-radius: 36px; border: 8px solid #14532d; } }
+    .screen { display: none; flex: 1; overflow-y: auto; padding-bottom: 88px; scroll-behavior: smooth; }
+    .screen.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scanLine { 0% { top: 5%; } 50% { top: 90%; } 100% { top: 5%; } }
+    .scanner-laser { position: absolute; left: 0; right: 0; height: 3px; background: #22c55e; box-shadow: 0 0 12px 3px rgba(34, 197, 94, 0.85); animation: scanLine 1.6s ease-in-out infinite; }
+    .nav-btn.active { color: #15803d; }
+    .nav-btn.active .nav-icon-wrap { background-color: #dcfce7; color: #15803d; }
+  </style>
+</head>
+<body>
+<div class="phone-frame">
+  <div class="bg-emerald-700 text-white px-5 pt-2.5 pb-2 flex justify-between items-center text-xs font-semibold shrink-0">
+    <span id="clock">12:30</span>
+    <div class="flex items-center gap-1.5">
+      <span class="bg-emerald-600/80 px-2 py-0.5 rounded-full text-[10px] tracking-wide">AI CNN v1.0</span>
+      <span>5G</span>
+      <span>100%</span>
+    </div>
+  </div>
+
+  <!-- 1. BERANDA -->
+  <div id="screen-beranda" class="screen active">
+    <div class="bg-gradient-to-br from-emerald-700 via-emerald-600 to-green-600 text-white px-5 pt-4 pb-8 rounded-b-[32px] shadow-md">
+      <div class="flex justify-between items-center mb-4">
+        <div>
+          <p class="text-emerald-100 text-xs font-medium">Selamat Datang di</p>
+          <h1 class="text-xl font-extrabold tracking-tight flex items-center gap-1.5"><span>🌾</span> PADI CARE</h1>
+        </div>
+        <button onclick="switchTab('profil')" class="w-10 h-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-lg border border-white/30">👩‍🎓</button>
+      </div>
+      <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4">
+        <span class="inline-block bg-emerald-900/40 text-emerald-100 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">Deteksi Berbasis CNN</span>
+        <h2 class="text-base font-bold leading-snug mb-1">Cek Kesehatan Daun Padi Secara Instan</h2>
+        <p class="text-xs text-emerald-50/90 leading-relaxed">Ambil foto daun padi untuk mendeteksi penyakit dan dapatkan rekomendasi penanganannya.</p>
+        <button onclick="switchTab('deteksi')" class="mt-4 w-full bg-white text-emerald-800 font-bold text-sm py-3 rounded-xl shadow-sm hover:bg-emerald-50 transition flex items-center justify-center gap-2">
+          <span>📷</span> Mulai Scan Daun Padi
+        </button>
+      </div>
+    </div>
+
+    <div class="px-5 -mt-4">
+      <div class="grid grid-cols-3 gap-2.5 bg-white p-3.5 rounded-2xl shadow-sm border border-emerald-100">
+        <div class="text-center"><p class="text-lg font-extrabold text-emerald-700" id="stat-total">3</p><p class="text-[11px] text-slate-500 font-medium">Total Scan</p></div>
+        <div class="text-center border-x border-slate-100"><p class="text-lg font-extrabold text-amber-600" id="stat-sick">2</p><p class="text-[11px] text-slate-500 font-medium">Terdeteksi</p></div>
+        <div class="text-center"><p class="text-lg font-extrabold text-green-600" id="stat-healthy">1</p><p class="text-[11px] text-slate-500 font-medium">Daun Sehat</p></div>
+      </div>
+
+      <div class="mt-5">
+        <h3 class="text-sm font-bold text-slate-800 mb-3">Akses Cepat Fitur</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchTab('deteksi')" class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-left hover:border-emerald-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-2">🔍</div>
+            <p class="text-xs font-bold text-slate-800">Deteksi Penyakit</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Scan foto daun padi</p>
+          </button>
+          <button onclick="switchTab('info')" class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-left hover:border-emerald-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-lg mb-2">📚</div>
+            <p class="text-xs font-bold text-slate-800">Info Penyakit</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Gejala & penanganan</p>
+          </button>
+          <button onclick="switchTab('riwayat')" class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-left hover:border-emerald-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg mb-2">🕒</div>
+            <p class="text-xs font-bold text-slate-800">Riwayat Scan</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Log hasil pemeriksaan</p>
+          </button>
+          <button onclick="switchTab('profil')" class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm text-left hover:border-emerald-300 transition">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg mb-2">🧠</div>
+            <p class="text-xs font-bold text-slate-800">Arsitektur AI</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Info model CNN</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex justify-between items-center mb-2.5">
+          <h3 class="text-sm font-bold text-slate-800">Pemindaian Terakhir</h3>
+          <button onclick="switchTab('riwayat')" class="text-xs font-semibold text-emerald-700">Lihat Semua</button>
+        </div>
+        <div id="home-recent-list" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DETEKSI PENYAKIT -->
+  <div id="screen-deteksi" class="screen">
+    <div class="bg-white px-5 py-4 border-b border-slate-100 sticky top-0 z-10">
+      <h2 class="text-base font-extrabold text-slate-800">Deteksi Penyakit Padi</h2>
+      <p class="text-xs text-slate-500">Unggah foto daun atau pilih sampel uji di bawah</p>
+    </div>
+    <div class="p-5 space-y-4">
+      <div id="preview-box" class="relative w-full h-56 rounded-2xl bg-emerald-50/70 border-2 border-dashed border-emerald-300 flex flex-col items-center justify-center overflow-hidden">
+        <img id="preview-img" src="" alt="Preview Daun" class="hidden w-full h-full object-cover" />
+        <div id="scanner-overlay" class="hidden absolute inset-0 bg-emerald-950/40 flex flex-col items-center justify-center text-white">
+          <div class="scanner-laser"></div>
+          <span class="bg-emerald-700/90 px-3 py-1.5 rounded-full text-xs font-bold shadow">Menganalisis Citra dengan CNN...</span>
+        </div>
+        <div id="preview-placeholder" class="text-center px-6">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-2">🌿</div>
+          <p class="text-xs font-bold text-slate-700">Belum ada gambar dipilih</p>
+          <p class="text-[11px] text-slate-500 mt-1">Gunakan kamera/galeri atau klik gambar sampel uji di bawah</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>📸</span> Ambil Foto
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+        <label class="cursor-pointer bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+          <span>🖼️</span> Pilih Galeri
+          <input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event)" />
+        </label>
+      </div>
+
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm">
+        <p class="text-xs font-bold text-slate-700 mb-2">Sampel Uji Cepat (Untuk Simulasi Demo):</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="selectSample('blast')" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-500 text-left flex items-center gap-2 transition">
+            <span class="text-lg">🍂</span><div><p class="text-[11px] font-bold text-slate-800">Leaf Blast</p><p class="text-[10px] text-slate-400">Blas Daun</p></div>
+          </button>
+          <button onclick="selectSample('brownspot')" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-500 text-left flex items-center gap-2 transition">
+            <span class="text-lg">🟤</span><div><p class="text-[11px] font-bold text-slate-800">Brown Spot</p><p class="text-[10px] text-slate-400">Bercak Cokelat</p></div>
+          </button>
+          <button onclick="selectSample('blight')" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-500 text-left flex items-center gap-2 transition">
+            <span class="text-lg">🌾</span><div><p class="text-[11px] font-bold text-slate-800">Leaf Blight</p><p class="text-[10px] text-slate-400">Hawar Daun</p></div>
+          </button>
+          <button onclick="selectSample('healthy')" class="p-2 rounded-xl border border-slate-200 hover:border-emerald-500 text-left flex items-center gap-2 transition">
+            <span class="text-lg">🌱</span><div><p class="text-[11px] font-bold text-slate-800">Healthy Leaf</p><p class="text-[10px] text-slate-400">Daun Sehat</p></div>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-analyze" onclick="runDetection()" disabled class="w-full bg-emerald-700 disabled:bg-slate-300 text-white font-bold text-sm py-3.5 rounded-xl shadow-md hover:bg-emerald-800 transition flex items-center justify-center gap-2">
+        <span>⚡</span> Analisis dengan AI (CNN)
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. HASIL DETEKSI -->
+  <div id="screen-hasil" class="screen">
+    <div class="bg-white px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
+      <div><h2 class="text-base font-extrabold text-slate-800">Hasil Deteksi AI</h2><p class="text-xs text-slate-500">Klasifikasi citra berbasis CNN</p></div>
+      <button onclick="switchTab('deteksi')" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg">Scan Ulang</button>
+    </div>
+    <div class="p-5 space-y-4">
+      <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+        <img id="result-img" src="" alt="Hasil Daun" class="w-full h-44 object-cover bg-emerald-50" />
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span id="result-badge" class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Terdeteksi Penyakit</span>
+            <span id="result-time" class="text-[11px] text-slate-400">Baru saja</span>
+          </div>
+          <h3 id="result-name" class="text-lg font-extrabold text-slate-800">Leaf Blast (Blas Daun)</h3>
+          <p id="result-latin" class="text-xs italic text-slate-500 mb-3">Pyricularia oryzae</p>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-600">Tingkat Keyakinan (Confidence)</span>
+              <span id="result-conf" class="text-emerald-700">96.4%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div id="result-bar" class="bg-emerald-600 h-full rounded-full transition-all duration-500" style="width: 96.4%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+        <div><h4 class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider mb-1">Gejala Utama</h4><p id="result-symptom" class="text-xs text-slate-600 leading-relaxed"></p></div>
+        <div class="border-t border-slate-100 pt-3"><h4 class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider mb-1">Rekomendasi Penanganan</h4><p id="result-treatment" class="text-xs text-slate-600 leading-relaxed"></p></div>
+      </div>
+
+      <button onclick="openDiseaseDetail(currentResultKey)" class="w-full bg-emerald-700 text-white font-bold text-xs py-3.5 rounded-xl shadow hover:bg-emerald-800 transition">
+        📖 Lihat Panduan Penanganan Lengkap
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. INFORMASI PENYAKIT -->
+  <div id="screen-info" class="screen">
+    <div class="bg-white px-5 py-4 border-b border-slate-100 sticky top-0 z-10">
+      <h2 class="text-base font-extrabold text-slate-800">Informasi Penyakit Padi</h2>
+      <p class="text-xs text-slate-500">Katalog gejala, penyebab, dan pengendalian</p>
+    </div>
+    <div class="p-5 space-y-3" id="disease-catalog"></div>
+    <div id="disease-modal" class="hidden fixed inset-0 bg-slate-900/50 z-50 flex items-end sm:items-center justify-center p-3">
+      <div class="bg-white w-full max-w-[390px] rounded-3xl p-5 max-h-[82vh] overflow-y-auto shadow-xl">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Panduan</span>
+            <h3 id="modal-title" class="text-lg font-extrabold text-slate-800 mt-1"></h3>
+            <p id="modal-latin" class="text-xs italic text-slate-500"></p>
+          </div>
+          <button onclick="closeDiseaseModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm">✕</button>
+        </div>
+        <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+          <div class="bg-emerald-50/70 p-3 rounded-xl"><p class="font-bold text-emerald-900 mb-1">🔍 Ciri & Gejala:</p><p id="modal-symptom"></p></div>
+          <div class="bg-amber-50/70 p-3 rounded-xl"><p class="font-bold text-amber-900 mb-1">🦠 Penyebab:</p><p id="modal-cause"></p></div>
+          <div class="bg-sky-50/70 p-3 rounded-xl"><p class="font-bold text-sky-900 mb-1">💊 Langkah Pengendalian:</p><ul id="modal-steps" class="list-disc pl-4 space-y-1"></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. RIWAYAT DETEKSI -->
+  <div id="screen-riwayat" class="screen">
+    <div class="bg-white px-5 py-4 border-b border-slate-100 flex justify-between items-center sticky top-0 z-10">
+      <div><h2 class="text-base font-extrabold text-slate-800">Riwayat Deteksi</h2><p class="text-xs text-slate-500">Daftar hasil pemindaian daun padi</p></div>
+      <button onclick="clearHistory()" class="text-xs font-semibold text-rose-600 bg-rose-50 px-2.5 py-1.5 rounded-lg">Hapus</button>
+    </div>
+    <div class="p-5 space-y-2.5" id="history-list"></div>
+  </div>
+
+  <!-- 6. PROFIL PENGGUNA -->
+  <div id="screen-profil" class="screen">
+    <div class="bg-gradient-to-br from-emerald-700 to-green-600 text-white px-5 pt-6 pb-8 rounded-b-[32px]">
+      <div class="flex items-center gap-3.5">
+        <div class="w-16 h-16 rounded-2xl bg-white text-3xl flex items-center justify-center shadow">👩‍💻</div>
+        <div>
+          <h2 class="text-lg font-extrabold">Mufti Andini</h2>
+          <p class="text-xs text-emerald-100">Informatika • Proyek Kecerdasan Buatan</p>
+          <span class="inline-block mt-1.5 bg-white/20 text-[10px] font-bold px-2.5 py-0.5 rounded-full">PADI CARE Prototype</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-5 space-y-3 -mt-3">
+      <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+        <h3 class="text-xs font-extrabold text-emerald-800 uppercase tracking-wider mb-2.5">Spesifikasi Model AI</h3>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Arsitektur</span><span class="font-bold text-slate-800">CNN</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Framework</span><span class="font-bold text-slate-800">TensorFlow / Keras</span></div>
+          <div class="flex justify-between py-1 border-b border-slate-100"><span class="text-slate-500">Input Citra</span><span class="font-bold text-slate-800">224 × 224 px (RGB)</span></div>
+          <div class="flex justify-between py-1"><span class="text-slate-500">Kelas Deteksi</span><span class="font-bold text-slate-800">4 Kelas (3 Penyakit + 1 Sehat)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="absolute bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 py-2 flex justify-around items-center z-20">
+    <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn active flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">🏠</div><span>Beranda</span></button>
+    <button onclick="switchTab('deteksi')" data-tab="deteksi" class="nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">📷</div><span>Deteksi</span></button>
+    <button onclick="switchTab('hasil')" data-tab="hasil" class="nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">📊</div><span>Hasil</span></button>
+    <button onclick="switchTab('info')" data-tab="info" class="nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">📖</div><span>Penyakit</span></button>
+    <button onclick="switchTab('riwayat')" data-tab="riwayat" class="nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">🕒</div><span>Riwayat</span></button>
+    <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400"><div class="nav-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-base">👤</div><span>Profil</span></button>
+  </nav>
+</div>
+
+<script>
+  const DISEASES = {
+    blast: { key: 'blast', name: 'Leaf Blast (Blas Daun)', latin: 'Pyricularia oryzae', healthy: false, confidence: '96.4%', confNum: 96.4, cause: 'Infeksi jamur Pyricularia oryzae.', symptom: 'Bercak berbentuk belah ketupat dengan bagian tengah keabu
