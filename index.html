@@ -653,4 +653,24 @@
 
           renderResult(resultItem);
           historyData.unshift({
-            name: result
+            name: resultItem.name,
+            confidence: resultItem.confidence,
+            healthy: resultItem.healthy,
+            time: `${uploadedFile.name} • Baru saja`,
+            photo: uploadedDataUrl
+          });
+
+          updateStatsAndLists();
+          loadingEl.classList.add('hidden');
+        }, 450);
+      };
+      img.src = uploadedDataUrl;
+    }
+
+    // Inisialisasi awal
+    renderResult(diseases[0]);
+    updateStatsAndLists();
+    renderDiseaseCatalog();
+  </script>
+</body>
+</html>
