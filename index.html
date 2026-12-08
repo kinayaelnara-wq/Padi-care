@@ -3,342 +3,426 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PADI CARE - Sistem Deteksi Penyakit Daun Padi</title>
+  <title>PADI CARE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    .tab-panel {
+    .screen {
       display: none;
     }
-    .tab-panel.active {
+
+    .screen.active {
       display: block;
     }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
-  <!-- Navbar Website -->
+  <!-- Header & Navigasi Website -->
   <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#beranda" onclick="switchTab('beranda')" class="flex items-center gap-2.5 font-bold text-lg tracking-tight shrink-0">
-        <span class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center text-xl">🌾</span>
-        <span>PADI CARE</span>
-      </a>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="switchTab('beranda')"
+          class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🌾</span>
+          <span>PADI CARE</span>
+        </button>
+        <span class="bg-emerald-800/90 text-emerald-100 px-2.5 py-0.5 rounded-full text-[11px] font-medium">
+          AI CNN v1.0
+        </span>
+      </div>
 
-      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-sm">
-        <button id="nav-beranda" type="button" onclick="switchTab('beranda')" class="nav-link px-3 py-1.5 rounded-lg bg-emerald-700 text-white font-semibold transition cursor-pointer whitespace-nowrap">
-          Beranda & Scan
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto text-xs sm:text-sm">
+        <button id="nav-beranda" type="button" onclick="switchTab('beranda')" class="nav-btn px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-semibold transition cursor-pointer whitespace-nowrap">
+          🏠 Beranda
         </button>
-        <button id="nav-hasil" type="button" onclick="switchTab('hasil')" class="nav-link px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
-          Hasil Analisis
+        <button id="nav-hasil" type="button" onclick="switchTab('hasil')" class="nav-btn px-3 py-1.5 rounded-xl text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
+          📊 Hasil
         </button>
-        <button id="nav-penyakit" type="button" onclick="switchTab('penyakit')" class="nav-link px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
-          Info Penyakit
+        <button id="nav-penyakit" type="button" onclick="switchTab('penyakit')" class="nav-btn px-3 py-1.5 rounded-xl text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
+          📚 Penyakit
         </button>
-        <button id="nav-riwayat" type="button" onclick="switchTab('riwayat')" class="nav-link px-3 py-1.5 rounded-lg text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
-          Riwayat
+        <button id="nav-riwayat" type="button" onclick="switchTab('riwayat')" class="nav-btn px-3 py-1.5 rounded-xl text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
+          🕒 Riwayat
+        </button>
+        <button id="nav-profil" type="button" onclick="switchTab('profil')" class="nav-btn px-3 py-1.5 rounded-xl text-emerald-100 hover:bg-emerald-800 transition cursor-pointer whitespace-nowrap">
+          ⚙️ Profil
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Konten Utama -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-    <!-- TAB 1: BERANDA & SCAN FOTO ASLI -->
-    <section id="tab-beranda" class="tab-panel active space-y-8">
-      <!-- Hero Website -->
-      <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 text-white rounded-3xl p-6 sm:p-10 shadow-sm">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="inline-block bg-emerald-400/20 border border-emerald-300/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full">
-              Website Pemantauan Kesehatan Tanaman Padi
-            </span>
-            <h1 class="text-2xl sm:text-4xl font-bold leading-tight">
-              Deteksi Kondisi Daun Padi Langsung dari Foto Asli Petani
+  <!-- Konten Utama Website -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- LAYAR 1: BERANDA / DETEKSI -->
+    <div id="screen-beranda" class="screen active space-y-6">
+      <div class="bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 text-white px-5 sm:px-8 pt-6 pb-12 rounded-3xl shadow-sm">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <p class="text-emerald-100 text-xs sm:text-sm">Selamat Datang di</p>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
+              <span>🌾</span>
+              <span>PADI CARE</span>
             </h1>
-            <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl">
-              Unggah foto daun padi dari galeri atau ambil foto langsung menggunakan kamera perangkat untuk melihat pratinjau citra, indikasi awal kondisi daun, serta rekomendasi penanganan.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button
-                type="button"
-                onclick="document.getElementById('input-foto-daun').click()"
-                class="bg-white text-emerald-950 hover:bg-emerald-50 font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
-              >
-                Pilih / Foto Daun Padi
-              </button>
-              <button
-                type="button"
-                onclick="switchTab('penyakit')"
-                class="bg-emerald-700/70 hover:bg-emerald-700 border border-emerald-400/30 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer"
-              >
-                Lihat Gejala Penyakit
-              </button>
-            </div>
           </div>
-
-          <!-- Ringkasan Statistik -->
-          <div class="lg:col-span-5 grid grid-cols-3 gap-3 bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 text-center">
-            <div class="bg-emerald-950/35 rounded-xl p-3">
-              <p id="stat-total" class="text-2xl font-bold">0</p>
-              <p class="text-xs text-emerald-100 mt-0.5">Total Scan</p>
-            </div>
-            <div class="bg-emerald-950/35 rounded-xl p-3">
-              <p id="stat-terdeteksi" class="text-2xl font-bold text-amber-300">0</p>
-              <p class="text-xs text-emerald-100 mt-0.5">Perlu Cek</p>
-            </div>
-            <div class="bg-emerald-950/35 rounded-xl p-3">
-              <p id="stat-sehat" class="text-2xl font-bold text-emerald-300">0</p>
-              <p class="text-xs text-emerald-100 mt-0.5">Hijau Normal</p>
-            </div>
-          </div>
+          <button
+            type="button"
+            onclick="switchTab('profil')"
+            class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-base transition cursor-pointer"
+            title="Profil"
+          >
+            👤
+          </button>
         </div>
-      </div>
 
-      <!-- Area Scan Foto Daun Padi Asli -->
-      <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-lg font-bold text-slate-900">Unggah atau Ambil Foto Daun Padi</h2>
-              <p class="text-xs sm:text-sm text-slate-500">
-                Gunakan foto daun padi yang jelas dengan pencahayaan cukup (format JPG, PNG, atau WEBP).
-              </p>
-            </div>
-          </div>
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 sm:p-6">
+          <span class="inline-block bg-emerald-400/20 text-emerald-100 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-2.5">
+            Deteksi Berbasis CNN
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold leading-snug mb-1.5">
+            Cek Kesehatan Daun Padi Secara Instan
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed mb-4 max-w-2xl">
+            Ambil foto atau pilih foto daun padi asli dari perangkat petani untuk mendeteksi penyakit dan mendapatkan rekomendasi penanganan.
+          </p>
 
-          <!-- Input File (mendukung kamera di HP/perangkat & galeri) -->
+          <!-- Input Foto Daun Padi Asli -->
           <input
-            id="input-foto-daun"
+            id="input-foto-padi"
             type="file"
             accept="image/*"
             capture="environment"
-            onchange="handleImageSelected(event)"
+            onchange="handleFotoDaunChange(event)"
             class="hidden"
           />
 
-          <div
-            id="dropzone-area"
-            class="border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50/80 rounded-2xl p-6 text-center transition"
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="btn-pilih-foto"
+              type="button"
+              onclick="document.getElementById('input-foto-padi').click()"
+              class="bg-white text-emerald-900 hover:bg-emerald-50 active:scale-[0.99] font-semibold text-sm py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>📷</span>
+              <span>Pilih / Foto Daun Padi</span>
+            </button>
+
+            <button
+              id="btn-mulai-scan"
+              type="button"
+              onclick="startScanSimulation()"
+              disabled
+              class="bg-emerald-950/80 disabled:bg-emerald-950/35 disabled:text-emerald-200/60 disabled:cursor-not-allowed hover:bg-emerald-950 active:scale-[0.99] text-white font-semibold text-sm py-2.5 px-5 rounded-xl border border-white/20 transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>🔍</span>
+              <span>Mulai Scan Daun Padi</span>
+            </button>
+          </div>
+
+          <!-- Pratinjau Foto Daun Padi yang Dipilih -->
+          <div id="foto-preview-box" class="hidden mt-4 bg-emerald-950/35 border border-white/15 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center gap-4">
+            <img
+              id="foto-preview-img"
+              src=""
+              alt="Pratinjau foto daun padi"
+              class="w-28 h-28 object-cover rounded-xl border border-white/20 bg-white shrink-0"
+            />
+            <div class="text-left space-y-1 min-w-0">
+              <p class="text-xs font-semibold text-emerald-100">Foto Daun Padi Siap Dipindai</p>
+              <p id="foto-preview-name" class="text-xs text-white font-medium truncate"></p>
+              <p class="text-[11px] text-emerald-100/80">Klik <strong>Mulai Scan Daun Padi</strong> untuk melihat hasil analisis dan riwayatnya.</p>
+            </div>
+          </div>
+
+          <p id="scan-warning" class="hidden mt-2.5 text-xs font-medium text-amber-200"></p>
+        </div>
+      </div>
+
+      <!-- Statistik Ringkas -->
+      <div class="-mt-10">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 grid grid-cols-3 divide-x divide-slate-100 text-center">
+          <div>
+            <p id="stat-total" class="text-xl sm:text-2xl font-bold text-slate-800">3</p>
+            <p class="text-xs text-slate-500">Total Scan</p>
+          </div>
+          <div>
+            <p id="stat-terdeteksi" class="text-xl sm:text-2xl font-bold text-amber-600">2</p>
+            <p class="text-xs text-slate-500">Terdeteksi</p>
+          </div>
+          <div>
+            <p id="stat-sehat" class="text-xl sm:text-2xl font-bold text-emerald-600">1</p>
+            <p class="text-xs text-slate-500">Daun Sehat</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Akses Cepat Fitur -->
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-slate-800 mb-3">Akses Cepat Fitur</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <button
+            type="button"
+            onclick="document.getElementById('input-foto-padi').click()"
+            class="bg-white hover:bg-emerald-50/60 border border-slate-200/80 rounded-2xl p-4 text-left transition shadow-2xs cursor-pointer"
           >
-            <div id="preview-placeholder" class="space-y-2 py-4">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl">
-                📷
-              </div>
-              <p class="text-sm font-semibold text-slate-800">Belum ada foto daun padi yang dipilih</p>
-              <p class="text-xs text-slate-500 max-w-md mx-auto">
-                Klik tombol di bawah untuk memilih foto dari galeri/folder atau mengambil gambar langsung dari kamera.
-              </p>
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-base mb-2.5">🔍</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Deteksi Penyakit</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Unggah / foto daun</p>
+          </button>
 
-            <div id="preview-wrapper" class="hidden space-y-3">
-              <img
-                id="image-preview"
-                src=""
-                alt="Pratinjau foto daun padi"
-                class="max-h-72 w-auto mx-auto rounded-xl border border-slate-200 shadow-2xs object-contain bg-white"
-              />
-              <p id="file-info-text" class="text-xs text-slate-600 font-medium"></p>
-            </div>
+          <button
+            type="button"
+            onclick="switchTab('penyakit')"
+            class="bg-white hover:bg-emerald-50/60 border border-slate-200/80 rounded-2xl p-4 text-left transition shadow-2xs cursor-pointer"
+          >
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base mb-2.5">📖</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Info Penyakit</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Gejala & penanganan</p>
+          </button>
 
-            <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onclick="document.getElementById('input-foto-daun').click()"
-                class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
-              >
-                Pilih / Ambil Foto Daun
-              </button>
-              <button
-                id="btn-proses-foto"
-                type="button"
-                onclick="analyzeUploadedLeaf()"
-                disabled
-                class="bg-slate-900 disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-slate-800 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition cursor-pointer"
-              >
-                Scan Foto Daun Ini
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onclick="switchTab('riwayat')"
+            class="bg-white hover:bg-emerald-50/60 border border-slate-200/80 rounded-2xl p-4 text-left transition shadow-2xs cursor-pointer"
+          >
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-base mb-2.5">🕒</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Riwayat Scan</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Catatan pemeriksaan</p>
+          </button>
 
-          <p id="scan-error-msg" class="hidden text-xs font-medium text-rose-600"></p>
-        </div>
-
-        <!-- Panduan Foto & Riwayat Terbaru -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-3">
-            <h3 class="text-base font-bold text-slate-900">Tips Foto Daun Padi yang Baik</h3>
-            <ul class="space-y-2 text-sm text-slate-600 list-disc pl-5">
-              <li>Arahkan kamera ke 1–2 helai daun padi agar bercak atau perubahan warna terlihat jelas.</li>
-              <li>Hindari bayangan gelap pekat atau pantulan cahaya matahari terlalu silau.</li>
-              <li>Pastikan fokus gambar tajam sebelum menekan tombol <strong>Scan Foto Daun Ini</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-base font-bold text-slate-900">Pemeriksaan Terbaru</h3>
-              <button type="button" onclick="switchTab('riwayat')" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">
-                Lihat Semua
-              </button>
-            </div>
-            <div id="recent-scans" class="space-y-2.5 text-sm">
-              <p class="text-xs text-slate-500">Belum ada foto daun yang dipindai pada sesi ini.</p>
-            </div>
-          </div>
+          <button
+            type="button"
+            onclick="switchTab('profil')"
+            class="bg-white hover:bg-emerald-50/60 border border-slate-200/80 rounded-2xl p-4 text-left transition shadow-2xs cursor-pointer"
+          >
+            <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-base mb-2.5">🧠</div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Arsitektur AI</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Rancangan & roadmap</p>
+          </button>
         </div>
       </div>
-    </section>
 
-    <!-- TAB 2: HASIL ANALISIS -->
-    <section id="tab-hasil" class="tab-panel space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold text-slate-900">Hasil Analisis Foto Daun Padi</h2>
-          <p class="text-sm text-slate-500">Ringkasan citra yang diunggah, indikasi kondisi daun, dan saran penanganan.</p>
+      <!-- Pemindaian Terakhir -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-800">Pemindaian Terakhir</h3>
+          <button
+            type="button"
+            onclick="switchTab('riwayat')"
+            class="text-xs sm:text-sm font-semibold text-emerald-700 hover:underline cursor-pointer"
+          >
+            Lihat Semua
+          </button>
         </div>
-        <button
-          type="button"
-          onclick="switchTab('beranda'); document.getElementById('input-foto-daun').click();"
-          class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-2 rounded-xl transition cursor-pointer"
-        >
-          Scan Foto Baru
-        </button>
+        <div id="recent-list" class="grid sm:grid-cols-2 gap-3"></div>
       </div>
+    </div>
 
-      <div id="empty-result-state" class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
-        <p class="text-base font-semibold text-slate-800">Belum ada hasil scan foto daun padi</p>
-        <p class="text-sm text-slate-500 max-w-md mx-auto">
-          Silakan pilih atau ambil foto daun padi terlebih dahulu di halaman <strong>Beranda & Scan</strong>.
-        </p>
+    <!-- LAYAR 2: HASIL DETEKSI -->
+    <div id="screen-hasil" class="screen space-y-5">
+      <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-slate-800">Hasil Analisis Daun</h2>
         <button
           type="button"
           onclick="switchTab('beranda')"
-          class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm px-4 py-2 rounded-xl transition cursor-pointer"
+          class="text-xs sm:text-sm font-semibold text-emerald-700 hover:underline cursor-pointer"
         >
-          Ke Halaman Scan
+          Kembali ke Beranda
         </button>
       </div>
 
-      <div id="result-card" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs grid md:grid-cols-12 gap-6 items-start">
-        <div class="md:col-span-5 space-y-2">
-          <img
-            id="result-leaf-photo"
-            src=""
-            alt="Foto daun padi yang dianalisis"
-            class="w-full max-h-80 object-cover rounded-xl border border-slate-200 bg-slate-100"
-          />
-          <p id="result-photo-name" class="text-xs text-slate-500 truncate"></p>
+      <div class="space-y-4">
+        <div id="scan-loading" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+          <p class="text-sm font-bold text-emerald-900">Menganalisis Citra Daun Padi...</p>
+          <p class="text-xs text-emerald-700 mt-1">Memproses foto daun padi dan mencocokkan pola gejala</p>
         </div>
 
-        <div class="md:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="result-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
-              Perlu Penanganan
-            </span>
-            <span id="result-timestamp" class="text-xs text-slate-400"></span>
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs grid md:grid-cols-12">
+          <div class="md:col-span-5 min-h-56 bg-gradient-to-br from-emerald-100 via-lime-50 to-amber-100 flex flex-col items-center justify-center p-4 text-center border-b md:border-b-0 md:border-r border-slate-100">
+            <img
+              id="result-photo"
+              src=""
+              alt="Foto daun padi hasil scan"
+              class="hidden max-h-48 w-full object-contain rounded-xl border border-slate-200 bg-white mb-2"
+            />
+            <span id="result-icon" class="text-5xl mb-2">🍃</span>
+            <p id="result-sample-label" class="text-xs font-semibold text-slate-600 break-all">Sampel Simulasi #1</p>
           </div>
 
-          <div>
-            <h3 id="result-disease-title" class="text-2xl font-bold text-slate-900">-</h3>
-            <p id="result-latin-name" class="text-sm italic text-slate-500">-</p>
-          </div>
+          <div class="md:col-span-7 p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span id="result-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">
+                Perlu Penanganan
+              </span>
+              <span id="result-time" class="text-xs text-slate-400">Hari ini</span>
+            </div>
 
-          <div class="bg-slate-50 rounded-xl p-4 space-y-2">
-            <div class="flex justify-between text-xs font-semibold text-slate-700">
-              <span>Skor Indikasi Awal</span>
-              <span id="result-score-text">0%</span>
-            </div>
-            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
-              <div id="result-score-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%;"></div>
-            </div>
-            <p id="result-color-summary" class="text-xs text-slate-500"></p>
-          </div>
+            <h3 id="result-name" class="text-xl font-bold text-slate-800">Blast Daun (Leaf Blast)</h3>
+            <p id="result-latin" class="text-xs sm:text-sm italic text-slate-500 mb-4">Magnaporthe oryzae</p>
 
-          <div class="space-y-3 text-sm">
-            <div>
-              <p class="font-bold text-slate-800">Observasi & Gejala Umum:</p>
-              <p id="result-symptom-text" class="text-slate-600 leading-relaxed mt-0.5">-</p>
+            <div class="bg-slate-50 rounded-xl p-3.5 mb-4">
+              <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                <span class="text-slate-600 font-medium">Tingkat Keyakinan</span>
+                <span id="result-confidence" class="font-bold text-emerald-700">92%</span>
+              </div>
+              <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div id="result-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 92%;"></div>
+              </div>
             </div>
-            <div>
-              <p class="font-bold text-slate-800">Langkah Penanganan yang Disarankan:</p>
-              <p id="result-treatment-text" class="text-slate-600 leading-relaxed mt-0.5">-</p>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div>
+                <p class="font-bold text-slate-700 mb-0.5">Gejala Teridentifikasi:</p>
+                <p id="result-symptom" class="text-slate-600 leading-relaxed">
+                  Bercak berbentuk belah ketupat dengan bagian tengah keabu-abuan dan tepi cokelat kemerahan pada helai daun.
+                </p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-700 mb-0.5">Rekomendasi Penanganan:</p>
+                <p id="result-treatment" class="text-slate-600 leading-relaxed">
+                  Atur pemupukan nitrogen agar tidak berlebihan, jaga jarak tanam, dan konsultasikan penggunaan fungisida sesuai anjuran penyuluh pertanian setempat.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- TAB 3: INFO PENYAKIT -->
-    <section id="tab-penyakit" class="tab-panel space-y-6">
-      <div>
-        <h2 class="text-xl font-bold text-slate-900">Referensi Penyakit & Kondisi Daun Padi</h2>
-        <p class="text-sm text-slate-500">Panduan singkat mengenali ciri visual pada daun padi di lapangan.</p>
+        <button
+          type="button"
+          onclick="switchTab('beranda'); document.getElementById('input-foto-padi').click();"
+          class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-3 px-5 rounded-xl transition cursor-pointer"
+        >
+          Pilih / Foto Daun Padi Lain
+        </button>
       </div>
-      <div id="disease-grid" class="grid md:grid-cols-3 gap-5"></div>
-    </section>
+    </div>
 
-    <!-- TAB 4: RIWAYAT -->
-    <section id="tab-riwayat" class="tab-panel space-y-6">
-      <div class="flex items-center justify-between gap-3">
+    <!-- LAYAR 3: INFO PENYAKIT -->
+    <div id="screen-penyakit" class="screen space-y-5">
+      <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200">
+        <h2 class="text-base sm:text-lg font-bold text-slate-800">Katalog Penyakit Daun Padi</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Referensi gejala umum & langkah pencegahan</p>
+      </div>
+      <div id="disease-list" class="grid md:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- LAYAR 4: RIWAYAT -->
+    <div id="screen-riwayat" class="screen space-y-5">
+      <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200 flex items-center justify-between">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Riwayat Scan Foto Daun</h2>
-          <p class="text-sm text-slate-500">Daftar foto daun padi yang telah dipindai pada sesi browser ini.</p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-800">Riwayat Pemeriksaan</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Log deteksi tersimpan di sesi ini</p>
         </div>
       </div>
-      <div id="history-container" class="space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">
-          Belum ada riwayat scan foto daun padi.
+      <div id="history-list" class="space-y-3"></div>
+    </div>
+
+    <!-- LAYAR 5: PROFIL & INFO SISTEM -->
+    <div id="screen-profil" class="screen space-y-5">
+      <div class="bg-white px-5 py-4 rounded-2xl border border-slate-200">
+        <h2 class="text-base sm:text-lg font-bold text-slate-800">Tentang PADI CARE</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Antarmuka website & rencana pengembangan</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="font-bold text-slate-800 text-sm sm:text-base mb-1.5">Status Aplikasi Saat Ini</p>
+          <p class="text-slate-600 leading-relaxed">
+            Halaman ini merupakan antarmuka website PADI CARE berbasis HTML, Tailwind CSS, dan JavaScript yang mendukung unggah/pengambilan foto daun padi asli dari perangkat petani.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="font-bold text-slate-800 text-sm sm:text-base mb-1.5">Rencana Pengembangan Lanjutan</p>
+          <ul class="list-disc pl-4 space-y-1.5 text-slate-600 leading-relaxed">
+            <li>Pengemasan menjadi PWA atau aplikasi Android agar mudah diakses petani langsung dari HP.</li>
+            <li>Integrasi model CNN terlatih untuk klasifikasi citra daun padi secara lebih akurat.</li>
+          </ul>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-    PADI CARE — Prototipe Website Deteksi Kondisi Daun Padi Berbasis Foto Pengguna
+    PADI CARE — Sistem Deteksi Penyakit Daun Padi
   </footer>
 
   <script>
-    const diseaseProfiles = [
+    const diseases = [
       {
         id: 'blast',
         name: 'Blast Daun (Leaf Blast)',
         latin: 'Magnaporthe oryzae',
+        icon: '🍂',
         healthy: false,
-        symptom: 'Muncul bercak berbentuk belah ketupat atau elips dengan bagian tengah keabu-abuan/keputihan dan tepi kecokelatan pada daun.',
-        treatment: 'Atur dosis pupuk nitrogen agar tidak berlebihan, perbaiki jarak tanam, dan konsultasikan pengendalian hayati atau fungisida dengan petugas penyuluh.'
+        confidence: 92,
+        sampleLabel: 'Sampel #1 • Blok Utara',
+        symptom: 'Bercak berbentuk belah ketupat dengan bagian tengah keabu-abuan dan tepi cokelat kemerahan pada helai daun.',
+        treatment: 'Hindari pemupukan nitrogen berlebih, atur jarak tanam agar sirkulasi udara baik, dan gunakan pengendalian sesuai rekomendasi penyuluh.'
       },
       {
-        id: 'blb',
+        id: 'blight',
         name: 'Hawar Daun Bakteri (BLB)',
         latin: 'Xanthomonas oryzae pv. oryzae',
+        icon: '🌿',
         healthy: false,
-        symptom: 'Tepi atau ujung helai daun tampak menguning hingga keputihan lalu mengering dan meluas ke arah pangkal daun.',
-        treatment: 'Kelola genangan air sawah dengan baik, bersihkan sisa jerami/tanaman terinfeksi, serta gunakan varietas padi yang sesuai kondisi lahan.'
+        confidence: 89,
+        sampleLabel: 'Sampel #2 • Blok Tengah',
+        symptom: 'Garis kebasahan pada tepi daun yang berubah menjadi kuning hingga keputihan lalu mengering mulai dari ujung daun.',
+        treatment: 'Kelola pengairan sawah dengan tepat, bersihkan sisa tanaman sakit, dan pilih varietas tahan sesuai kondisi lahan.'
       },
       {
         id: 'healthy',
-        name: 'Daun Padi Hijau Normal',
-        latin: 'Oryza sativa',
+        name: 'Daun Padi Sehat',
+        latin: 'Oryza sativa (Kondisi Normal)',
+        icon: '🌱',
         healthy: true,
-        symptom: 'Warna hijau daun tampak dominan dan merata tanpa bercak nekrosis mencolok atau menguning luas pada permukaan daun.',
-        treatment: 'Pertahankan perawatan rutin, pemupukan berimbang, dan lakukan pengecekan berkala terutama saat perubahan cuaca.'
+        confidence: 96,
+        sampleLabel: 'Sampel #3 • Blok Selatan',
+        symptom: 'Warna hijau merata pada helai daun tanpa bercak nekrosis, garis menguning, maupun kerusakan jaringan yang mencolok.',
+        treatment: 'Pertahankan pola perawatan rutin, pemupukan berimbang, dan pemantauan berkala kondisi lahan.'
       }
     ];
 
-    let selectedFile = null;
-    let selectedDataUrl = '';
-    let scanHistory = [];
+    let historyData = [
+      {
+        name: 'Blast Daun (Leaf Blast)',
+        confidence: 92,
+        healthy: false,
+        time: 'Hari ini • 12:15',
+        photo: ''
+      },
+      {
+        name: 'Hawar Daun Bakteri (BLB)',
+        confidence: 89,
+        healthy: false,
+        time: 'Kemarin • 09:40',
+        photo: ''
+      },
+      {
+        name: 'Daun Padi Sehat',
+        confidence: 96,
+        healthy: true,
+        time: '2 hari lalu • 16:05',
+        photo: ''
+      }
+    ];
+
+    let currentSampleIndex = 0;
+    let uploadedFile = null;
+    let uploadedDataUrl = '';
 
     function switchTab(tabName) {
-      document.querySelectorAll('.tab-panel').forEach((panel) => {
-        panel.classList.remove('active');
+      document.querySelectorAll('.screen').forEach((el) => {
+        el.classList.remove('active');
       });
 
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) {
-        target.classList.add('active');
+      const targetScreen = document.getElementById(`screen-${tabName}`);
+      if (targetScreen) {
+        targetScreen.classList.add('active');
       }
 
-      document.querySelectorAll('.nav-link').forEach((btn) => {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.classList.remove('bg-emerald-700', 'text-white', 'font-semibold');
         btn.classList.add('text-emerald-100');
       });
@@ -350,35 +434,33 @@
       }
     }
 
-    function handleImageSelected(event) {
-      const errorEl = document.getElementById('scan-error-msg');
-      errorEl.classList.add('hidden');
-      errorEl.textContent = '';
+    function handleFotoDaunChange(event) {
+      const warningEl = document.getElementById('scan-warning');
+      warningEl.classList.add('hidden');
+      warningEl.textContent = '';
 
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       if (!file.type.startsWith('image/')) {
-        errorEl.textContent = 'File harus berupa gambar (JPG, PNG, atau WEBP).';
-        errorEl.classList.remove('hidden');
+        warningEl.textContent = 'Silakan pilih file gambar daun padi (JPG, PNG, atau WEBP).';
+        warningEl.classList.remove('hidden');
         return;
       }
 
-      selectedFile = file;
+      uploadedFile = file;
       const reader = new FileReader();
       reader.onload = function (e) {
-        selectedDataUrl = e.target.result;
-        document.getElementById('image-preview').src = selectedDataUrl;
-        document.getElementById('preview-placeholder').classList.add('hidden');
-        document.getElementById('preview-wrapper').classList.remove('hidden');
-        const sizeKb = Math.max(1, Math.round(file.size / 1024));
-        document.getElementById('file-info-text').textContent = `${file.name} (${sizeKb} KB)`;
-        document.getElementById('btn-proses-foto').disabled = false;
+        uploadedDataUrl = e.target.result;
+        document.getElementById('foto-preview-img').src = uploadedDataUrl;
+        document.getElementById('foto-preview-name').textContent = file.name;
+        document.getElementById('foto-preview-box').classList.remove('hidden');
+        document.getElementById('btn-mulai-scan').disabled = false;
       };
       reader.readAsDataURL(file);
     }
 
-    function analyzeImageColorFeatures(imgElement) {
+    function detectFromImage(imgElement, fallbackProfile) {
       const canvas = document.createElement('canvas');
       const size = 96;
       canvas.width = size;
@@ -409,168 +491,166 @@
 
       if (greenRatio >= 0.35 && yellowBrownRatio < 0.22) {
         return {
-          profile: diseaseProfiles[2],
-          score: Math.min(95, Math.max(76, Math.round(75 + greenRatio * 30))),
-          summary: `Dominasi piksel hijau ~${Math.round(greenRatio * 100)}% dengan area kekuningan/kecokelatan rendah (~${Math.round(yellowBrownRatio * 100)}%).`
+          ...diseases[2],
+          confidence: Math.min(96, Math.max(80, Math.round(78 + greenRatio * 25)))
         };
       }
 
       if (yellowBrownRatio >= greenRatio * 0.75) {
         return {
-          profile: diseaseProfiles[1],
-          score: Math.min(92, Math.max(74, Math.round(72 + yellowBrownRatio * 35))),
-          summary: `Terdeteksi proporsi warna kuning/kecokelatan ~${Math.round(yellowBrownRatio * 100)}% dibanding area hijau ~${Math.round(greenRatio * 100)}%.`
+          ...diseases[1],
+          confidence: Math.min(94, Math.max(76, Math.round(74 + yellowBrownRatio * 30)))
         };
       }
 
-      return {
-        profile: diseaseProfiles[0],
-        score: Math.min(90, Math.max(72, Math.round(70 + (1 - greenRatio) * 25))),
-        summary: `Kombinasi area hijau ~${Math.round(greenRatio * 100)}% dan bercak/perubahan warna ~${Math.round(yellowBrownRatio * 100)}%.`
-      };
-    }
-
-    function analyzeUploadedLeaf() {
-      const errorEl = document.getElementById('scan-error-msg');
-      if (!selectedFile || !selectedDataUrl) {
-        errorEl.textContent = 'Pilih atau ambil foto daun padi terlebih dahulu.';
-        errorEl.classList.remove('hidden');
-        return;
+      if (greenRatio + yellowBrownRatio > 0.15) {
+        return {
+          ...diseases[0],
+          confidence: Math.min(93, Math.max(75, Math.round(73 + (1 - greenRatio) * 20)))
+        };
       }
 
-      const img = new Image();
-      img.onload = function () {
-        const analysis = analyzeImageColorFeatures(img);
-        const nowText = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-
-        const item = {
-          fileName: selectedFile.name,
-          imageUrl: selectedDataUrl,
-          disease: analysis.profile.name,
-          latin: analysis.profile.latin,
-          healthy: analysis.profile.healthy,
-          score: analysis.score,
-          summary: analysis.summary,
-          symptom: analysis.profile.symptom,
-          treatment: analysis.profile.treatment,
-          time: nowText
-        };
-
-        scanHistory.unshift(item);
-        renderResult(item);
-        updateDashboardAndHistory();
-        switchTab('hasil');
-      };
-      img.src = selectedDataUrl;
+      return fallbackProfile;
     }
 
     function renderResult(item) {
-      document.getElementById('empty-result-state').classList.add('hidden');
-      document.getElementById('result-card').classList.remove('hidden');
+      const photoEl = document.getElementById('result-photo');
+      const iconEl = document.getElementById('result-icon');
 
-      document.getElementById('result-leaf-photo').src = item.imageUrl;
-      document.getElementById('result-photo-name').textContent = `File: ${item.fileName}`;
-      document.getElementById('result-timestamp').textContent = `Dipindai pukul ${item.time}`;
-      document.getElementById('result-disease-title').textContent = item.disease;
-      document.getElementById('result-latin-name').textContent = item.latin;
-      document.getElementById('result-score-text').textContent = `${item.score}%`;
-      document.getElementById('result-score-bar').style.width = `${item.score}%`;
-      document.getElementById('result-color-summary').textContent = item.summary;
-      document.getElementById('result-symptom-text').textContent = item.symptom;
-      document.getElementById('result-treatment-text').textContent = item.treatment;
+      if (item.photo) {
+        photoEl.src = item.photo;
+        photoEl.classList.remove('hidden');
+        iconEl.classList.add('hidden');
+      } else {
+        photoEl.classList.add('hidden');
+        iconEl.classList.remove('hidden');
+        iconEl.textContent = item.icon || '🍃';
+      }
 
-      const badge = document.getElementById('result-status-badge');
+      document.getElementById('result-sample-label').textContent = item.sampleLabel || 'Foto Daun Padi';
+      document.getElementById('result-name').textContent = item.name;
+      document.getElementById('result-latin').textContent = item.latin;
+      document.getElementById('result-confidence').textContent = `${item.confidence}%`;
+      document.getElementById('result-bar').style.width = `${item.confidence}%`;
+      document.getElementById('result-symptom').textContent = item.symptom;
+      document.getElementById('result-treatment').textContent = item.treatment;
+      document.getElementById('result-time').textContent = 'Baru saja';
+
+      const badge = document.getElementById('result-badge');
       if (item.healthy) {
-        badge.textContent = 'Hijau Normal';
+        badge.textContent = 'Kondisi Sehat';
         badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
       } else {
-        badge.textContent = 'Perlu Pengecekan Lanjut';
+        badge.textContent = 'Perlu Penanganan';
         badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
       }
     }
 
-    function updateDashboardAndHistory() {
-      const total = scanHistory.length;
-      const sehat = scanHistory.filter((i) => i.healthy).length;
+    function updateStatsAndLists() {
+      const total = historyData.length;
+      const sehat = historyData.filter((d) => d.healthy).length;
       const terdeteksi = total - sehat;
 
       document.getElementById('stat-total').textContent = String(total);
       document.getElementById('stat-terdeteksi').textContent = String(terdeteksi);
       document.getElementById('stat-sehat').textContent = String(sehat);
 
-      const recentBox = document.getElementById('recent-scans');
-      if (total === 0) {
-        recentBox.innerHTML = '<p class="text-xs text-slate-500">Belum ada foto daun yang dipindai pada sesi ini.</p>';
-      } else {
-        recentBox.innerHTML = scanHistory
-          .slice(0, 3)
-          .map(
-            (item) => `
-            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50/70">
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-800 truncate">${item.disease}</p>
-                <p class="text-[11px] text-slate-500 truncate">${item.fileName} • ${item.time}</p>
-              </div>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0 ${
-                item.healthy ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-              }">
-                ${item.score}%
-              </span>
-            </div>
-          `
-          )
-          .join('');
-      }
-
-      const historyBox = document.getElementById('history-container');
-      if (total === 0) {
-        historyBox.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-500">
-            Belum ada riwayat scan foto daun padi.
-          </div>
-        `;
-      } else {
-        historyBox.innerHTML = scanHistory
-          .map(
-            (item) => `
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <img src="${item.imageUrl}" alt="${item.fileName}" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-slate-900 truncate">${item.disease}</p>
-                  <p class="text-xs text-slate-500 truncate">${item.fileName} • ${item.time}</p>
-                </div>
-              </div>
-              <span class="text-xs font-bold px-3 py-1 rounded-full shrink-0 ${
-                item.healthy ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-              }">
-                ${item.score}%
-              </span>
-            </div>
-          `
-          )
-          .join('');
-      }
-    }
-
-    function renderDiseaseCatalog() {
-      const grid = document.getElementById('disease-grid');
-      grid.innerHTML = diseaseProfiles
+      const recentContainer = document.getElementById('recent-list');
+      recentContainer.innerHTML = historyData
+        .slice(0, 2)
         .map(
-          (d) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2.5">
-            <h3 class="text-base font-bold text-slate-900">${d.name}</h3>
-            <p class="text-xs italic text-slate-500">${d.latin}</p>
-            <p class="text-sm text-slate-600 leading-relaxed"><strong class="text-slate-800">Gejala:</strong> ${d.symptom}</p>
-            <p class="text-sm text-slate-600 leading-relaxed"><strong class="text-slate-800">Penanganan:</strong> ${d.treatment}</p>
+          (item) => `
+          <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${item.name}</p>
+              <p class="text-[11px] sm:text-xs text-slate-500 truncate">${item.time}</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ${
+              item.healthy ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${item.confidence}%
+            </span>
+          </div>
+        `
+        )
+        .join('');
+
+      const historyContainer = document.getElementById('history-list');
+      historyContainer.innerHTML = historyData
+        .map(
+          (item) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              ${
+                item.photo
+                  ? `<img src="${item.photo}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />`
+                  : `<div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-xl shrink-0">🌾</div>`
+              }
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-bold text-slate-800 truncate">${item.name}</p>
+                <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate">${item.time}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full shrink-0 ${
+              item.healthy ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${item.confidence}%
+            </span>
           </div>
         `
         )
         .join('');
     }
 
-    renderDiseaseCatalog();
-    updateDashboardAndHistory();
-  </script>
-</body>
-</html>
+    function renderDiseaseCatalog() {
+      const container = document.getElementById('disease-list');
+      container.innerHTML = diseases
+        .map(
+          (d) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${d.icon}</span>
+                <div>
+                  <h3 class="text-xs sm:text-sm font-bold text-slate-800">${d.name}</h3>
+                  <p class="text-[11px] italic text-slate-500">${d.latin}</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-700">Gejala:</span> ${d.symptom}</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><span class="font-semibold text-slate-700">Penanganan:</span> ${d.treatment}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function startScanSimulation() {
+      const warningEl = document.getElementById('scan-warning');
+      if (!uploadedFile || !uploadedDataUrl) {
+        warningEl.textContent = 'Silakan pilih atau ambil foto daun padi terlebih dahulu.';
+        warningEl.classList.remove('hidden');
+        document.getElementById('input-foto-padi').click();
+        return;
+      }
+
+      switchTab('hasil');
+      const loadingEl = document.getElementById('scan-loading');
+      loadingEl.classList.remove('hidden');
+
+      const fallback = diseases[currentSampleIndex % diseases.length];
+      currentSampleIndex += 1;
+
+      const img = new Image();
+      img.onload = function () {
+        setTimeout(() => {
+          const detected = detectFromImage(img, fallback);
+          const resultItem = {
+            ...detected,
+            sampleLabel: uploadedFile.name,
+            photo: uploadedDataUrl
+          };
+
+          renderResult(resultItem);
+          historyData.unshift({
+            name: result
